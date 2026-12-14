@@ -1,19 +1,23 @@
-namespace ulduz
+
+namespace ulduztoplama
 {
     public partial class Form1 : Form
     {
-        int xal = 0;
-        int vaxt = 30;
-        Random rnd = new Random();
+        int bal = 0;
+        int saniye = 30;
+        Random secim = new Random();
 
         public Form1()
         {
             InitializeComponent();
-            button2.Visible = false;
+
+            button2.Hide();
+
             timer1.Interval = 1000;
             timer2.Interval = 800;
-            label1.Text = "Xal: 0";
-            label2.Text = "Vaxt: 30";
+
+            label1.Text = "Bal: " + bal;
+            label2.Text = "Qalan vaxt: " + saniye;
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -21,23 +25,26 @@ namespace ulduz
 
         }
 
-        void YerDeyis()
+        void UlduzYerlestir()
         {
-            int x = rnd.Next(10, Math.Max(20, this.ClientSize.Width - button2.Width - 10));
-            int y = rnd.Next(70, Math.Max(80, this.ClientSize.Height - button2.Height - 10));
-            button2.Location = new Point(x, y);
+            int sol = secim.Next(10, Math.Max(20, ClientSize.Width - button2.Width - 10));
+            int ust = secim.Next(70, Math.Max(80, ClientSize.Height - button2.Height - 10));
+
+            button2.Location = new Point(sol, ust);
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            xal = 0;
-            vaxt = 30;
-            label1.Text = "Xal: " + xal;
-            label2.Text = "Vaxt: " + vaxt;
+            bal = 0;
+            saniye = 30;
+
+            label1.Text = "Bal: " + bal;
+            label2.Text = "Qalan vaxt: " + saniye;
 
             button1.Enabled = false;
-            button2.Visible = true;
-            YerDeyis();
+            button2.Show();
+
+            UlduzYerlestir();
 
             timer1.Start();
             timer2.Start();
@@ -45,35 +52,37 @@ namespace ulduz
 
         private void button2_Click(object sender, EventArgs e)
         {
-            if (button2.Visible == false)
-            {
+            if (!button2.Visible)
                 return;
-            }
 
-            xal++;
-            label1.Text = "Xal: " + xal;
-            YerDeyis();
+            bal = bal + 1;
+
+            label1.Text = "Bal: " + bal;
+
+            UlduzYerlestir();
         }
 
         private void timer1_Tick(object sender, EventArgs e)
         {
-            vaxt--;
-            label2.Text = "Vaxt: " + vaxt;
+            saniye = saniye - 1;
 
-            if (vaxt <= 0)
+            label2.Text = "Qalan vaxt: " + saniye;
+
+            if (saniye == 0)
             {
                 timer1.Stop();
                 timer2.Stop();
-                button2.Visible = false;
+
+                button2.Hide();
                 button1.Enabled = true;
 
-                MessageBox.Show("Oyun bitdi! Xalınız: " + xal);
+                MessageBox.Show("Oyun başa çatdı! Topladığınız bal: " + bal);
             }
         }
 
         private void timer2_Tick(object sender, EventArgs e)
         {
-            YerDeyis();
+            UlduzYerlestir();
         }
     }
 }
